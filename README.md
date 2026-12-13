@@ -13,6 +13,8 @@ npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 
 [Yerel portföyü aç](http://127.0.0.1:5173/).
 
+[Yayındaki portföy](https://gunestamerozturk.github.io/).
+
 ```powershell
 npm run lint
 npm run typecheck
@@ -62,9 +64,18 @@ Türkçe ve İngilizce CV'lerin onaylı kopyaları `public/documents/` klasörü
 - CV’lerde doğrudan ya da aynı ayrıntıda gösterilmeyen yetkinlikleri yayın öncesi teyit edin. Bu kapsamda süreç haritalandırma, BPMN, otomasyon uygunluk analizi ve PDD, SDD, State Machine, modüler ve yeniden kullanılabilir workflow tasarımı, Retry, Studio Web, Selector yönetimi, REST API, HTTP Request ve API Response yönetimi, XML işleme ve Orchestrator Process yönetimi bulunuyor. CV’lerde süreç analizi, REFramework, Dispatcher–Performer, Exception Handling, SAP ve SQL, JSON/CSV, Orchestrator Queue/Assets/Triggers, OCR, IXP, Document Understanding, Autopilot ve LLM kullanımı için örnekler yer alıyor.
 - Türkçe ve İngilizce CV paylaşım onayı `references/links.txt` dosyasına kaydedildi. LinkedIn ve GitHub profil adresleri ile e-posta aynı dosyadan alınır.
 
-## GitHub ve Vercel
+## GitHub Pages yayını
 
-1. Yayın onayı verildiğinde GitHub’da bir depo oluşturun. Proje klasöründe `git init` ile başlayın ve `git status --ignored` ile `references/`, `node_modules/`, `dist/` ve yerel dosyaların dışarıda kaldığını kontrol edin.
-2. Uygulama kaynaklarını ve `package-lock.json` dosyasını `git add .` ile hazırlayın. `git diff --cached --name-only` ile aktarılacak dosyaları inceleyin, commit oluşturun ve kendi GitHub deponuzu `origin` olarak ekleyip ana dalı gönderin.
-3. Vercel’de GitHub deponuzu içe aktarın. Framework olarak **Vite**, kurulum komutu olarak `npm ci`, derleme komutu olarak `npm run build` ve çıktı dizini olarak `dist` kullanın. Yerel üretim kontrolü Node.js 26.x ile yapıldı. Bölüm bağlantıları URL parçası kullandığı için Vercel’de genel bir yönlendirme kuralı gerekmez. [Vercel Vite kılavuzu](https://vercel.com/docs/frameworks/frontend/vite) · [Node.js sürümleri](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions)
-4. Nihai HTTPS adresi belirlendiğinde [index.html](index.html) içinde canonical adresi ve `og:url` değerini tamamlayın. `og:image` ve `twitter:image` için paylaşım görselinin tam HTTPS adresini kullanın. İlk yayın sonrası gerçek adreste sayfa durumunu, paylaşım önizlemelerini ve iki CV indirmesini kontrol edin.
+Bu depo bir kullanıcı sitesi olduğu için Vite kök yolu `/` olarak yapılandırılmıştır. [GitHub Pages ayarlarında](https://github.com/gunestamerozturk/gunestamerozturk.github.io/settings/pages) **Build and deployment → Source → GitHub Actions** seçilir. Workflow, `main` dalına gönderimden sonra Node.js 26.x ile `npm ci`, lint, TypeScript ve production build kontrollerini çalıştırır. Yayınlanan dosyalar `dist/` çıktısından gelir. [Vite yayın kılavuzu](https://vite.dev/guide/static-deploy.html#github-pages) · [GitHub Pages özel workflow kılavuzu](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+
+### Değişiklik gönderme ve yayını takip etme
+
+1. `git switch main` ve `git pull --ff-only` ile güncel dalı alın. Değişiklikleri yerelde kontrol edin.
+2. `git status --short --ignored` ile dosyaları kontrol edin ve yalnızca yayınlanacak dosyaları `git add` ile seçin. `git diff --cached --name-only` ile commit’e girecek dosyaları gözden geçirin. Ardından commit oluşturup `git push` çalıştırın.
+3. [GitHub Actions](https://github.com/gunestamerozturk/gunestamerozturk.github.io/actions/workflows/deploy-pages.yml) sayfasında gönderdiğiniz commit’e ait derleme ve dağıtım işlerini izleyin. Dağıtım başarılı olduğunda [yayındaki siteyi](https://gunestamerozturk.github.io/) kontrol edin.
+
+### Önceki çalışan sürüme dönme
+
+Actions geçmişinden önceki başarılı yayının commit’ini belirleyin. `main` dalını güncelledikten sonra soruna neden olan commit’i `git revert <commit>` ile geri alın, yerel kontrolleri çalıştırın ve `git push` yapın. Birden fazla commit’i geri almanız gerekiyorsa en yeniden başlayın. GitHub Actions geri alma commit’ini normal bir yayın olarak dağıtır.
+
+Yayın adresi değişirse [index.html](index.html), [robots.txt](public/robots.txt) ve [sitemap.xml](public/sitemap.xml) içindeki mutlak adresleri birlikte güncelleyin.

@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
+  base: '/',
   // Navigation uses fragments, so unmatched paths should return 404.
   appType: 'mpa',
   plugins: [react(), tailwindcss()],
